@@ -8,6 +8,9 @@ const finalAttempts = document.getElementById("final-attempts");
 const restartButton = document.getElementById("restart-btn");
 const secretNumberDisplay = document.getElementById("secret-number");
 const attemptsDisplay = document.getElementById("attempts");
+const defeatPage = document.getElementById("defeated-page");
+const gameOver = document.getElementById("gameover");
+const retryButton = document.getElementById("retry-btn");
 const maxAttempts = 8;
 
 
@@ -15,10 +18,21 @@ let attempts = 0;
 let secretNumber;
 selectTheNumber();
 
-// 
+
 function selectTheNumber() {
     secretNumber = Math.floor(Math.random()*100) + 1;
     console.log(secretNumber);
+}
+
+function playMusic() {
+    const bgMusic = document.getElementById("music");
+    if (!gamePage.classList.contains("hidden")) {
+        bgMusic.play().catch(() => {});
+    }
+}
+
+function Playsounds() {
+    
 }
 
 
@@ -75,8 +89,6 @@ function showFeedback(message, type) {
 
 function showVictory() {
 
-    console.log("executed");
-
     secretNumberDisplay.textContent = secretNumber;
 
     finalAttempts.textContent = "You found it in " + attempts + " attempts!";
@@ -88,16 +100,21 @@ function showVictory() {
 restartButton.addEventListener("click", playAgain);
 
 function showDefeat() {
-    feedback.textContent = "Game over! The number was " + secretNumber;
-    guessButton.disabled = true;
-    guessinput.disabled = true;
-    restartButton.classList.remove("hidden");
+    
+    gamePage.classList.add("hidden");
+
+    defeatPage.classList.remove("hidden");
+
+    gameOver.textContent = "Game over! The number was " + secretNumber;
 }
+
+retryButton.addEventListener("click", playAgain);
 
 function playAgain() {
     selectTheNumber();
     attempts = 0;
 
+    defeatPage.classList.add("hidden");
     guessinput.value = "";
     attemptsDisplay.textContent = "Attemps = 0 /  " + maxAttempts;
     feedback.className = "";

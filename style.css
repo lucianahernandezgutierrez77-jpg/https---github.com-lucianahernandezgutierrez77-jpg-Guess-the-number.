@@ -27,6 +27,7 @@ body {
 }
 
 #game-page,
+#defeated-page,
 #victory-page {
     align-items: center;
     display: flex;
@@ -37,6 +38,7 @@ body {
     padding: 30px 20px;
     box-sizing: border-box;
 }
+
 
 #feedback {
     white-space: nowrap;
@@ -87,7 +89,7 @@ body {
     margin: 0;
 }
 
-#game-page #attempts {
+ #game-page #attempts {
     font-size: 18px;
     color: var(--golden);
     background-color: var(--deep);
