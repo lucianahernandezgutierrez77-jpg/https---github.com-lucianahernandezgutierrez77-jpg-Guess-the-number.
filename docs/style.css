@@ -9,6 +9,7 @@
     --moonlight: #bff8ecf1;
     --neon: #00f5d4e2;
     --golden: #eeea13;
+    --danger: #ff6b6b;
     --background: linear-gradient(
         135deg,
         #20155b,
@@ -27,7 +28,7 @@ body {
 }
 
 #game-page,
-#defeated-page,
+#defeat-page,
 #victory-page {
     align-items: center;
     display: flex;
@@ -201,7 +202,8 @@ body {
     }
 }
 
-#restart-btn {
+#restart-btn,
+#retry-btn {
     border-radius: 5px;
     color: var(--main-text);
     background-color: var(--midnight);
@@ -212,11 +214,40 @@ body {
     border: 2px solid transparent;
 }
 
-#restart-btn:hover {
+#restart-btn:hover,
+#retry-btn:hover {
     transform: translateY(-3px);
     background-color: var(--golden);
     color: var(--deep);
     border-color: var(--golden);
+}
+
+#defeat-page h1 {
+    font-style: oblique;
+    font-size: 65px;
+    color: var(--main-text);
+    margin: 0;
+}
+
+#defeat-page p {
+    color: var(--ice);
+    margin: 0;
+    font-size: 20px;
+}
+
+#defeat-number {
+    font-size: 80px;
+    font-weight: bold;
+    color: var(--danger);
+    border: 3px solid var(--danger);
+    box-shadow: 0 0 25px var(--danger);
+    background-color: var(--deep);
+    border-radius: 50%;
+    height: 160px;
+    width: 160px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
 }
 
 .hidden {

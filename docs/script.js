@@ -8,28 +8,29 @@ const finalAttempts = document.getElementById("final-attempts");
 const restartButton = document.getElementById("restart-btn");
 const secretNumberDisplay = document.getElementById("secret-number");
 const attemptsDisplay = document.getElementById("attempts");
-const defeatPage = document.getElementById("defeated-page");
-const gameOver = document.getElementById("gameover");
+const defeatPage = document.getElementById("defeat-page");
 const retryButton = document.getElementById("retry-btn");
-const maxAttempts = 8;
-
+const defeatNumber = document.getElementById("defeat-number");
+const maxAttempts = 8; // 7 is the minimum to always win, so 8 leaves a little room
+const bgMusic = document.getElementById("music");
+bgMusic.loop = true;
 
 let attempts = 0;
 let secretNumber;
 selectTheNumber();
 
-
+// picks a random number from 1 to 100
 function selectTheNumber() {
     secretNumber = Math.floor(Math.random()*100) + 1;
     console.log(secretNumber);
 }
 
+// browsers block music until the user does something, so it starts on focus
 function playMusic() {
-    const bgMusic = document.getElementById("music");
-    if (!gamePage.classList.contains("hidden")) {
         bgMusic.play().catch(() => {});
     }
-}
+
+    guessinput.addEventListener("focus", playMusic, { once: true });
 
 function Playsounds() {
     
@@ -38,6 +39,8 @@ function Playsounds() {
 
 function checkGuess() {
     const guess = Number(guessinput.value);
+
+    // empty, out of range or decimal means stop here
     if (
         guessinput.value.trim()  === "" || 
         guess < 1 ||
@@ -51,6 +54,7 @@ function checkGuess() {
     attempts++;
     attemptsDisplay.textContent = "Attempts: " + attempts + " / " + maxAttempts;
 
+    // checking the win first so guessing on the last try still counts
     if (guess === secretNumber) {
         showVictory();
         return;
@@ -61,38 +65,44 @@ function checkGuess() {
         return;
     }
 
+    // how far off the guess is
     const difference = Math.abs(guess - secretNumber);
     const direction = guess < secretNumber ? "higher" : "lower";
 
+     // the closer the guess, the hotter the message
     if (difference <= 3) {
-        showFeedback("Burning hot! Just a tiny bit " + direction, "hot");
+        showFeedback("So close, I can feel it. Just a hair " + direction, "hot");
     } else if (difference <= 10) {
 
-        showFeedback("Very close! Go " + direction, "close");
+        showFeedback("Close! Nudge it " + direction, "close");
     } else if (difference <= 25){
 
-        showFeedback("Getting warm. Try " + direction,"warm");
+        showFeedback("Warmer. Try " + direction,"warm");
     } else {
 
-        showFeedback("Far away! Try much " + direction,"cold");
+        showFeedback("Nope, way off. Go much " + direction,"cold");
     }
 }
 
 guessButton.addEventListener("click", checkGuess);
 
+// shows the message and restarts the animation every time
 function showFeedback(message, type) {
     feedback.textContent = message;
     feedback.className = "";
-    void feedback.offsetWidth;
+    void feedback.offsetWidth; // the offsetWidth line is a trick so the animation plays again on every guess
     feedback.className = type;
 }
 
 function showVictory() {
 
+    bgMusic.pause()
+
     secretNumberDisplay.textContent = secretNumber;
 
-    finalAttempts.textContent = "You found it in " + attempts + " attempts!";
+    finalAttempts.textContent = "Found in " + attempts + " attempts!";
 
+    // swap the game screen for the victory one
     gamePage.classList.add("hidden");
     victoryPage.classList.remove("hidden");
 }
@@ -100,25 +110,28 @@ function showVictory() {
 restartButton.addEventListener("click", playAgain);
 
 function showDefeat() {
+
+    bgMusic.pause()
     
     gamePage.classList.add("hidden");
 
     defeatPage.classList.remove("hidden");
 
-    gameOver.textContent = "Game over! The number was " + secretNumber;
+    defeatNumber.textContent = secretNumber;
+
 }
 
 retryButton.addEventListener("click", playAgain);
 
+// resets everything so the game starts fresh
 function playAgain() {
     selectTheNumber();
     attempts = 0;
 
     defeatPage.classList.add("hidden");
     guessinput.value = "";
-    attemptsDisplay.textContent = "Attemps = 0 /  " + maxAttempts;
+    attemptsDisplay.textContent = "Attempts: 0 / " + maxAttempts;
     feedback.className = "";
-    feedback.textContent = "Let's see if you can guess it!";
 
     gamePage.classList.remove("hidden");
     victoryPage.classList.add("hidden");

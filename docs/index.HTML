@@ -12,8 +12,10 @@
         <h1>Guess the number</h1>
         <p>I'm thinking of a number between 1 and 100.</p>
 
+        <!--where the player types the guess-->
             <input type="text" id="guess-input" placeholder="Enter your guess...">
-        
+
+            <!--the js updates this every time you guess-->
             <p id="attempts">Attempts: 0</p>
 
             <button id="guess-btn">
@@ -27,10 +29,12 @@
       <!--hidden until the user wins -->
       <main id="victory-page" class="hidden">
 
-        <h1>Congratulations :)</h1>
-        <p>You guessed the secret number!!</p>
+        <h1>You got it! :)</h1>
+        <p>You cracked the secret number</p>
         
         <div class="victory-number">
+
+        <!--the js fills in the number-->
         <span id="secret-number"></span>
 
         <p id="final-attempts"></p>
@@ -39,11 +43,14 @@
       </main>
 
       <!--hidden until the user is defeated-->
-      <main id="defeated-page" class="hidden">
-        <h1>Try again... </h1>
-        <P id="gameover"></P>
+      <main id="defeat-page" class="hidden">
+        <h1>So close :(</h1>
+        <p>The number was</p>
+        <div id="defeat-number"></div>
         <button id="retry-btn">TRY AGAIN</button>
       </main>
+
+       <!--background music, the js starts it when the input gets focus-->
       <audio id="music" src="sounds/music.mp3"></audio>
       <script src="script.js"></script>
     </body>
