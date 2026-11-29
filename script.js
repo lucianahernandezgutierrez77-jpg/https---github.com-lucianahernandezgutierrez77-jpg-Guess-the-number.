@@ -18,6 +18,7 @@ const clickSound = document.getElementById("click");
 const defeatSound = document.getElementById("defeat")
 const bgMusic = document.getElementById("music");
 bgMusic.loop = true;
+bgMusic.volume = 0.3;
 
 let attempts = 0;
 let secretNumber;
@@ -36,7 +37,7 @@ function selectTheNumber() {
 
 // browsers block music until the user does something, so it starts on focus
 function playMusic() {
-        bgMusic.play().catch(error => console.log("music error:", error));
+        bgMusic.play().catch(() => {});
     }
 
     guessinput.addEventListener("focus", playMusic, { once: true });
