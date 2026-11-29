@@ -127,7 +127,7 @@ restartButton.addEventListener("click", playAgain);
 
 function showDefeat() {
 
-    // stop the music so the win sound is heard clean
+    // stop the music, the defeat sound goes next
     bgMusic.pause()
 
     playSound(defeatSound);
@@ -144,6 +144,7 @@ retryButton.addEventListener("click", playAgain);
 
 // resets everything so the game starts fresh
 function playAgain() {
+    playMusic();
     selectTheNumber();
     attempts = 0;
 
