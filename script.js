@@ -12,6 +12,10 @@ const defeatPage = document.getElementById("defeat-page");
 const retryButton = document.getElementById("retry-btn");
 const defeatNumber = document.getElementById("defeat-number");
 const maxAttempts = 8; // 7 is the minimum to always win, so 8 leaves a little room
+
+const winSound = document.getElementById("win");
+const clickSound = document.getElementById("click");
+const defeatSound = document.getElementById("defeat")
 const bgMusic = document.getElementById("music");
 bgMusic.loop = true;
 
@@ -19,21 +23,28 @@ let attempts = 0;
 let secretNumber;
 selectTheNumber();
 
-// picks a random number from 1 to 100
+// picks a random number from 1 to 100, but 67 gets a little boost :)
 function selectTheNumber() {
+    
+    if(Math.random() < 0.1) {
+        secretNumber = 67;
+    } else {
     secretNumber = Math.floor(Math.random()*100) + 1;
+    }
     console.log(secretNumber);
 }
 
 // browsers block music until the user does something, so it starts on focus
 function playMusic() {
-        bgMusic.play().catch(() => {});
+        bgMusic.play().catch(error => console.log("music error:", error));
     }
 
     guessinput.addEventListener("focus", playMusic, { once: true });
 
-function Playsounds() {
-    
+// plays a sound from the start every time
+function playSound(sound) {
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
 }
 
 
@@ -85,6 +96,9 @@ function checkGuess() {
 }
 
 guessButton.addEventListener("click", checkGuess);
+// click sound on every press
+guessButton.addEventListener("click", () => playSound(clickSound));
+
 
 // shows the message and restarts the animation every time
 function showFeedback(message, type) {
@@ -97,6 +111,8 @@ function showFeedback(message, type) {
 function showVictory() {
 
     bgMusic.pause()
+
+    playSound(winSound);
 
     secretNumberDisplay.textContent = secretNumber;
 
@@ -111,7 +127,10 @@ restartButton.addEventListener("click", playAgain);
 
 function showDefeat() {
 
+    // stop the music so the win sound is heard clean
     bgMusic.pause()
+
+    playSound(defeatSound);
     
     gamePage.classList.add("hidden");
 

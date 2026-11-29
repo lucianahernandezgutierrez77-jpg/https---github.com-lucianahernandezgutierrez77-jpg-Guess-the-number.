@@ -1,12 +1,11 @@
 :root {
-    --midnight: #786dcb;
+    --violet: #786dcb;
     --deep: #101e38;
-    --mystic: #527bce;
-    --electric: #76a9fa;
+    --blue-dark: #527bce;
     --ice: #c7e3ff;
     --main-text: #EAF6FF;
-    --secondary-text: #a9bdd9;
-    --moonlight: #bff8ecf1;
+    --text-soft: #a9bdd9;
+    --mint: #bff8ecf1;
     --neon: #00f5d4e2;
     --golden: #eeea13;
     --danger: #ff6b6b;
@@ -24,9 +23,10 @@ body {
     margin: 0;
     color: var(--golden);
     background: var(--background);
-    overflow-x: hidden;
+    overflow-x: hidden; /* the feedback comes from off screen, this hides the scrollbar */
 }
 
+/* the three screens share the same centered layout */
 #game-page,
 #defeat-page,
 #victory-page {
@@ -40,7 +40,7 @@ body {
     box-sizing: border-box;
 }
 
-
+/* the message, flies over everything and doesn't push the page */
 #feedback {
     white-space: nowrap;
     top: 40%;
@@ -62,6 +62,7 @@ body {
     animation: fly 4s ease-in-out forwards;
 }
 
+/* comes in from the right, stops in the middle, leaves through the left */
 @keyframes fly {
     0% { transform: translateX(200vw); opacity: 1;}
     30% { transform: translateX(0); opacity: 1;}
@@ -84,12 +85,10 @@ body {
 #game-page p {
     font-size: 17px;
     color: var(--main-text);
-    text-shadow:
-        0 0 5px rgba(234, 246, 255, 0.6),
-        0 0 12px rgba(191, 248, 236, 0.35);
     margin: 0;
 }
 
+/* attempts counter, like a little badge */
  #game-page #attempts {
     font-size: 18px;
     color: var(--golden);
@@ -97,32 +96,30 @@ body {
     font-weight: bold;
     padding: 8px 22px;
     border: 2px solid var(--golden);
-    text-shadow: none;
 }
 
 
 #guess-input {
     text-align: center;
-    border-radius: 5px;
+    border-radius: 7px;
     padding: 14px 16px;
     width: 300px;
-    border: 2px solid var(--secondary-text);
+    border: 2px solid var(--text-soft);
     transition: 0.3s ease;
     font-size: 16px;
     outline: none;
     box-sizing: border-box;
-    background-color: var(--secondary-text);
-    animation: rainbow 6s linear infinite 0.9s
+    background-color: var(--text-soft);
 }
 
+/* color cycle, first and last are the same so it doesn't jump */
 @keyframes rainbow {
-    0%, 100% { color: #ff4d8d; }
-    25%      { color: #eeea13; }
-    50%      { color: #00f5d4; }
-    75%      { color: #76a9fa; }
+    0%, 100% { color: #ff5c8a; }
+    40%      { color: #f2e94e; }
+    70%      { color: #4de8c8; }
 }
 
-
+/* the placeholder disappears when you click the input */
 #guess-input:focus::placeholder {
     color: transparent;
 }
@@ -132,14 +129,15 @@ body {
     box-shadow: 0 0 12px rgba(238, 234, 19);
 }
 
+/* once there is text the number gets big and starts changing color */
 #guess-input:not(:placeholder-shown) {
     font-size: 60px;
+    animation: rainbow 6s linear infinite
 }
 
 #guess-btn {
     font-size: 16px;
-    border-radius: 5px;
-    background-color: var(--midnight);
+    background-color: var(--violet);
     padding: 14px 30px;
     color: var(--main-text);
     font-weight: bold;
@@ -150,10 +148,9 @@ body {
 }
 
 #guess-btn:hover {
-    background-color: var(--mystic);
-    color: var(--moonlight);
+    background-color: var(--blue-dark);
+    color: var(--mint);
     border-color: var(--neon);
-    transform: translateY(-3px);
 }
 
 #victory-page h1 {
@@ -176,6 +173,7 @@ body {
     color: var(--golden)
 }
 
+/* the big circle with the secret number, the js fills it in */
 #secret-number {
     font-size: 100px;
     font-weight: bold;
@@ -191,6 +189,7 @@ body {
     animation: reveal 0.9s ease-out, rainbow 6s linear infinite 0.9s
 }
 
+/* the number spins and grows when the screen shows up */
 @keyframes reveal {
     from {
         transform: scale(0.3) rotate(-90deg);
@@ -202,13 +201,14 @@ body {
     }
 }
 
+/* same style for both buttons so they match */
 #restart-btn,
 #retry-btn {
-    border-radius: 5px;
+    border-radius: 8px;
     color: var(--main-text);
-    background-color: var(--midnight);
+    background-color: var(--violet);
     font-weight: bold;
-    padding: 14px 30px;
+    padding: 13px 28px;
     transition: 0.3s ease;
     cursor: pointer;
     border: 2px solid transparent;
@@ -240,7 +240,6 @@ body {
     font-weight: bold;
     color: var(--danger);
     border: 3px solid var(--danger);
-    box-shadow: 0 0 25px var(--danger);
     background-color: var(--deep);
     border-radius: 50%;
     height: 160px;
@@ -250,6 +249,7 @@ body {
     display: flex;
 }
 
+/* used by the js to swap screens */
 .hidden {
     display: none !important; 
 }
